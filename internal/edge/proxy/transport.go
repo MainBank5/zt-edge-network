@@ -36,7 +36,7 @@ func NewTransport(guard func(netip.Addr) error) *http.Transport {
 		},
 	}
 	return &http.Transport{
-		Proxy:                 nil, // never honour HTTP(S)_PROXY from the environment
+		Proxy:                 nil,  // never honour HTTP(S)_PROXY from the environment
 		DisableCompression:    true, // a proxy forwards bytes; it must not transparently decode
 		DialContext:           d.DialContext,
 		ForceAttemptHTTP2:     true,

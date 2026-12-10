@@ -19,11 +19,13 @@ type fakeSession struct {
 
 func newFake() *fakeSession { return &fakeSession{done: make(chan struct{})} }
 
-func (f *fakeSession) OpenStream(context.Context) (mux.Stream, error)   { return nil, errors.New("fake") }
-func (f *fakeSession) AcceptStream(context.Context) (mux.Stream, error) { return nil, errors.New("fake") }
-func (f *fakeSession) Peer() *x509.Certificate                          { return nil }
-func (f *fakeSession) RemoteAddr() net.Addr                             { return &net.TCPAddr{} }
-func (f *fakeSession) Done() <-chan struct{}                            { return f.done }
+func (f *fakeSession) OpenStream(context.Context) (mux.Stream, error) { return nil, errors.New("fake") }
+func (f *fakeSession) AcceptStream(context.Context) (mux.Stream, error) {
+	return nil, errors.New("fake")
+}
+func (f *fakeSession) Peer() *x509.Certificate { return nil }
+func (f *fakeSession) RemoteAddr() net.Addr    { return &net.TCPAddr{} }
+func (f *fakeSession) Done() <-chan struct{}   { return f.done }
 func (f *fakeSession) Close() error {
 	f.once.Do(func() { close(f.done) })
 	return nil

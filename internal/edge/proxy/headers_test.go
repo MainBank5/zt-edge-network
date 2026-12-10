@@ -59,9 +59,9 @@ func TestSpoofableHeadersAreStripped(t *testing.T) {
 
 func TestStripSpoofableHeadersCanonicalises(t *testing.T) {
 	h := http.Header{
-		"x-forwarded-user": {"a"}, // lower-case spelling must not slip through
+		"x-forwarded-user":  {"a"}, // lower-case spelling must not slip through
 		"X-FORWARDED-EMAIL": {"b"},
-		"Authorization":    {"keep"},
+		"Authorization":     {"keep"},
 	}
 	StripSpoofableHeaders(h)
 	if len(h) != 1 || h.Get("Authorization") != "keep" {

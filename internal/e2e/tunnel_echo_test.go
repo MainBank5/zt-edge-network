@@ -186,11 +186,11 @@ func TestTunnelRejectsUnacceptableClients(t *testing.T) {
 	wrongALPN.NextProtos = []string{"h2"}
 
 	cases := map[string]*tls.Config{
-		"certificate from an untrusted CA":          mux.ClientTLS(rogueCert, w.ca.Pool(), "edge.test"),
-		"expired certificate":                       mux.ClientTLS(expiredCert, w.ca.Pool(), "edge.test"),
-		"server certificate used as client cert":    mux.ClientTLS(serverAsClient, w.ca.Pool(), "edge.test"),
-		"no client certificate":                     noCert,
-		"wrong ALPN":                                wrongALPN,
+		"certificate from an untrusted CA":       mux.ClientTLS(rogueCert, w.ca.Pool(), "edge.test"),
+		"expired certificate":                    mux.ClientTLS(expiredCert, w.ca.Pool(), "edge.test"),
+		"server certificate used as client cert": mux.ClientTLS(serverAsClient, w.ca.Pool(), "edge.test"),
+		"no client certificate":                  noCert,
+		"wrong ALPN":                             wrongALPN,
 	}
 	for name, cfg := range cases {
 		t.Run(name, func(t *testing.T) {

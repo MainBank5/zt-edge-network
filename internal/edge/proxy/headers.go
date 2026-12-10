@@ -18,8 +18,8 @@ import (
 // before doing that; never loosen this list.
 var (
 	spoofablePrefixes = []string{
-		"X-Zt-",         // owned by the edge itself (request id now, identity in Phase 3)
-		"X-Forwarded-",  // the edge re-sets For/Host/Proto itself; Prefix, Port, User... are client-controlled
+		"X-Zt-",           // owned by the edge itself (request id now, identity in Phase 3)
+		"X-Forwarded-",    // the edge re-sets For/Host/Proto itself; Prefix, Port, User... are client-controlled
 		"X-Auth-Request-", // oauth2-proxy / nginx auth_request conventions
 		"X-Authenticated-",
 		"X-Webauth-",

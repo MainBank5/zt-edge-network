@@ -50,7 +50,8 @@ func newRecordingOrigin(t *testing.T) *recordingOrigin {
 		case r.URL.Path == "/big":
 			_, _ = w.Write(big)
 		case r.Method == http.MethodPost:
-			_, _ = io.Copy(w, r.Body)
+			body, _ := io.ReadAll(r.Body) // read ALL of it before replying
+			_, _ = w.Write(body)
 		default:
 			_, _ = io.WriteString(w, "hello from origin")
 		}

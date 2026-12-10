@@ -37,8 +37,8 @@ func TestValidateOrigin(t *testing.T) {
 		{"ftp://10.0.0.5", false, true},
 		{"http://user:pass@10.0.0.5", false, true},
 		{"not a url", false, true},
-		{"http://127.0.0.1:9000", true, false},            // dev/test opt-in
-		{"http://169.254.169.254/latest", true, true},     // still blocked with the opt-in
+		{"http://127.0.0.1:9000", true, false},        // dev/test opt-in
+		{"http://169.254.169.254/latest", true, true}, // still blocked with the opt-in
 	}
 	for _, c := range cases {
 		if err := validateOrigin(c.origin, c.allowLoopback); (err != nil) != c.wantErr {

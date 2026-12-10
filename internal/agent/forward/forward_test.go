@@ -133,13 +133,13 @@ func TestForwarderRefusesBadHeaders(t *testing.T) {
 	f := newForwarder(t, map[string]string{"app.example.com": addr})
 
 	for name, raw := range map[string][]byte{
-		"oversized length":   {0xFF, 0xFF, 0xFF, 0xFF},
-		"zero length":        {0, 0, 0, 0},
-		"not JSON":           frame("hello"),
+		"oversized length":    {0xFF, 0xFF, 0xFF, 0xFF},
+		"zero length":         {0, 0, 0, 0},
+		"not JSON":            frame("hello"),
 		"edge names a target": frame(`{"v":1,"hostname":"app.example.com","protocol":"http","target":"169.254.169.254:80"}`),
-		"raw tcp":            frame(`{"v":1,"hostname":"app.example.com","protocol":"tcp"}`),
-		"wrong version":      frame(`{"v":9,"hostname":"app.example.com","protocol":"http"}`),
-		"uppercase hostname": frame(`{"v":1,"hostname":"APP.example.com","protocol":"http"}`),
+		"raw tcp":             frame(`{"v":1,"hostname":"app.example.com","protocol":"tcp"}`),
+		"wrong version":       frame(`{"v":9,"hostname":"app.example.com","protocol":"http"}`),
+		"uppercase hostname":  frame(`{"v":1,"hostname":"APP.example.com","protocol":"http"}`),
 	} {
 		ok := runHandle(f, func(c net.Conn) { _, _ = c.Write(raw) })
 		if !ok {

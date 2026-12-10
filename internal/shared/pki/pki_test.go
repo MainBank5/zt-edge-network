@@ -154,13 +154,13 @@ func TestTunnelIDFromCertIsStrict(t *testing.T) {
 		return c
 	}
 	for name, c := range map[string]*x509.Certificate{
-		"no URI":            mk(),
-		"two URIs":          mk("spiffe://zt-edge/tunnel/a", "spiffe://zt-edge/tunnel/b"),
+		"no URI":             mk(),
+		"two URIs":           mk("spiffe://zt-edge/tunnel/a", "spiffe://zt-edge/tunnel/b"),
 		"wrong trust domain": mk("spiffe://evil/tunnel/a"),
-		"wrong scheme":      mk("https://zt-edge/tunnel/a"),
-		"wrong path":        mk("spiffe://zt-edge/agent/a"),
-		"nested id":         mk("spiffe://zt-edge/tunnel/a/b"),
-		"query":             mk("spiffe://zt-edge/tunnel/a?x=1"),
+		"wrong scheme":       mk("https://zt-edge/tunnel/a"),
+		"wrong path":         mk("spiffe://zt-edge/agent/a"),
+		"nested id":          mk("spiffe://zt-edge/tunnel/a/b"),
+		"query":              mk("spiffe://zt-edge/tunnel/a?x=1"),
 	} {
 		if id, err := TunnelIDFromCert(c); err == nil {
 			t.Errorf("%s: accepted as %q", name, id)
