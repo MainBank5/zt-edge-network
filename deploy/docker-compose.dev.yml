@@ -1,0 +1,14 @@
+# Local Postgres for development only. Credentials are throwaway; do not reuse them.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: zt
+      POSTGRES_PASSWORD: zt
+      POSTGRES_DB: zt
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

@@ -1,0 +1,160 @@
+#cloud-config
+# Runs once at first boot. Contains NO secrets.
+hostname: ${hostname}
+manage_etc_hosts: true
+
+package_update: true
+package_upgrade: true
+package_reboot_if_required: false
+packages:
+  - postgresql
+  - unattended-upgrades
+  - fail2ban
+
+users:
+  - name: ${admin_user}
+    shell: /bin/bash
+    lock_passwd: true
+    groups: [systemd-journal]        # read service logs without sudo
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+  # One unprivileged user per service. The internet-facing edge cannot read the control
+  # plane's signing key or reach its database role: that is the blast-radius split.
+  - name: zt
+    system: true
+    shell: /usr/sbin/nologin
+    no_create_home: true
+    lock_passwd: true
+  - name: zt-edge
+    system: true
+    shell: /usr/sbin/nologin
+    no_create_home: true
+    lock_passwd: true
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/10-zt-hardening.conf   # "10-" sorts first: sshd uses the first value it sees
+    permissions: "0644"
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      AllowUsers ${admin_user}
+      MaxAuthTries 3
+      X11Forwarding no
+
+  - path: /etc/sudoers.d/90-zt-deploy
+    permissions: "0440"
+    content: |
+      # The operator may manage the two services and act as the service users
+      # (needed to run ztadmin and psql against the local database). Nothing else.
+      Cmnd_Alias ZT_SERVICES = \
+        /usr/bin/systemctl start zt-edge, /usr/bin/systemctl stop zt-edge, \
+        /usr/bin/systemctl restart zt-edge, /usr/bin/systemctl status zt-edge, \
+        /usr/bin/systemctl start zt-controlplane, /usr/bin/systemctl stop zt-controlplane, \
+        /usr/bin/systemctl restart zt-controlplane, /usr/bin/systemctl status zt-controlplane
+      ${admin_user} ALL=(root) NOPASSWD: ZT_SERVICES
+      ${admin_user} ALL=(zt,zt-edge) NOPASSWD: ALL
+
+  - path: /etc/systemd/system/zt-controlplane.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=zt-edge control plane
+      After=network-online.target postgresql.service
+      Wants=network-online.target postgresql.service
+
+      [Service]
+      User=zt
+      Group=zt
+      # Postgres over the local unix socket with peer auth: no database password exists anywhere.
+      Environment=DATABASE_URL=postgres:///zt?host=/var/run/postgresql
+      Environment=CP_ADDR=127.0.0.1:8080
+      # Holds CP_SIGNING_KEY_B64 (created by hand after first boot, mode 0600).
+      EnvironmentFile=/etc/zt-edge/controlplane.env
+      ExecStart=/opt/zt-edge/bin/controlplane
+      Restart=on-failure
+      RestartSec=2
+      # Hardening
+      NoNewPrivileges=yes
+      CapabilityBoundingSet=
+      ProtectSystem=strict
+      ProtectHome=yes
+      PrivateTmp=yes
+      PrivateDevices=yes
+      ProtectKernelTunables=yes
+      ProtectKernelModules=yes
+      ProtectControlGroups=yes
+      RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+      RestrictNamespaces=yes
+      RestrictRealtime=yes
+      LockPersonality=yes
+      MemoryDenyWriteExecute=yes
+      SystemCallArchitectures=native
+      SystemCallFilter=@system-service
+      SystemCallFilter=~@privileged
+      UMask=0077
+
+      [Install]
+      WantedBy=multi-user.target
+
+  - path: /etc/systemd/system/zt-edge.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=zt-edge edge proxy
+      After=network-online.target zt-controlplane.service
+      Wants=network-online.target zt-controlplane.service
+
+      [Service]
+      User=zt-edge
+      Group=zt-edge
+      Environment=EDGE_CONTROL_URL=http://127.0.0.1:8080
+      Environment=EDGE_STATE_DIR=/var/lib/zt-edge
+      # Holds EDGE_TOKEN, EDGE_SIGNING_PUBKEYS_B64, EDGE_ACME_EMAIL (and EDGE_ACME_CA=production later).
+      EnvironmentFile=/etc/zt-edge/edge.env
+      ExecStart=/opt/zt-edge/bin/edge
+      StateDirectory=zt-edge
+      StateDirectoryMode=0700
+      Restart=on-failure
+      RestartSec=2
+      LimitNOFILE=65536
+      # Only capability: bind ports 80/443 as a non-root user.
+      AmbientCapabilities=CAP_NET_BIND_SERVICE
+      CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+      # Hardening. If the service dies with SIGSYS or EAFNOSUPPORT, check `journalctl -u zt-edge`
+      # and loosen the specific filter that fired rather than removing all of them.
+      NoNewPrivileges=yes
+      ProtectSystem=strict
+      ProtectHome=yes
+      PrivateTmp=yes
+      PrivateDevices=yes
+      ProtectKernelTunables=yes
+      ProtectKernelModules=yes
+      ProtectControlGroups=yes
+      RestrictAddressFamilies=AF_INET AF_INET6
+      RestrictNamespaces=yes
+      RestrictRealtime=yes
+      LockPersonality=yes
+      MemoryDenyWriteExecute=yes
+      SystemCallArchitectures=native
+      SystemCallFilter=@system-service
+      SystemCallFilter=~@privileged
+      UMask=0077
+
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - systemctl restart ssh
+  # Directories. The operator owns the binaries directory so deploys need no root.
+  - install -d -o ${admin_user} -g ${admin_user} -m 0755 /opt/zt-edge /opt/zt-edge/bin /opt/zt-edge/migrations
+  - install -d -m 0755 /etc/zt-edge
+  # Empty secret files, each readable only by the service that uses it. systemd (root) reads them at start.
+  - install -o zt -g zt -m 0600 /dev/null /etc/zt-edge/controlplane.env
+  - install -o zt-edge -g zt-edge -m 0600 /dev/null /etc/zt-edge/edge.env
+  # Database role + db, owned by the control plane user (peer auth maps OS user zt -> role zt).
+  - sudo -u postgres createuser zt
+  - sudo -u postgres createdb -O zt zt
+  # Enable but do NOT start: the services need binaries and secrets first.
+  - systemctl daemon-reload
+  - systemctl enable zt-controlplane zt-edge

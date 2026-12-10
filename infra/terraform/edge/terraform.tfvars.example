@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) and edit. Export HCLOUD_TOKEN in your shell; do not put it here.
+admin_cidrs = ["203.0.113.7/32"] # your public IP; find it with: curl -4 ifconfig.me
+# name        = "zt-edge-1"
+# location    = "fsn1"
+# server_type = "cx23"             # verify with: hcloud server-type list
+# protect     = false

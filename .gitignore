@@ -1,0 +1,17 @@
+# build output
+/bin/
+*.test
+*.out
+
+# local secrets and state: never commit these
+*.env
+.env*
+*.pem
+*.key
+edge-state/
+snapshot.json
+
+# editors
+.idea/
+.vscode/
+.DS_Store
