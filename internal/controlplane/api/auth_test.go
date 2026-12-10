@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/YOUR_USER/zt-edge/internal/controlplane/memstore"
-	"github.com/YOUR_USER/zt-edge/internal/controlplane/store"
-	"github.com/YOUR_USER/zt-edge/internal/shared/signing"
+	"github.com/MainBank5/zt-edge-network/internal/controlplane/memstore"
+	"github.com/MainBank5/zt-edge-network/internal/controlplane/store"
+	"github.com/MainBank5/zt-edge-network/internal/shared/signing"
 )
 
 // flakyStore fails credential lookups with a configured error, like a database outage would.

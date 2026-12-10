@@ -5,7 +5,7 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/mux"
+	"github.com/MainBank5/zt-edge-network/internal/shared/mux"
 )
 
 // MaxSessionsPerTunnel bounds how many connections one tunnel identity may hold, so a

@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/mux"
-	"github.com/YOUR_USER/zt-edge/internal/shared/wire"
+	"github.com/MainBank5/zt-edge-network/internal/shared/mux"
+	"github.com/MainBank5/zt-edge-network/internal/shared/wire"
 )
 
 var ErrNoTunnel = errors.New("no live tunnel session")

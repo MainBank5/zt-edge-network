@@ -26,9 +26,9 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/YOUR_USER/zt-edge/internal/agent/dialer"
-	"github.com/YOUR_USER/zt-edge/internal/agent/forward"
-	"github.com/YOUR_USER/zt-edge/internal/shared/mux"
+	"github.com/MainBank5/zt-edge-network/internal/agent/dialer"
+	"github.com/MainBank5/zt-edge-network/internal/agent/forward"
+	"github.com/MainBank5/zt-edge-network/internal/shared/mux"
 )
 
 func main() {

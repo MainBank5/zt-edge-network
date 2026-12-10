@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/wire"
+	"github.com/MainBank5/zt-edge-network/internal/shared/wire"
 )
 
 func quiet() *slog.Logger { return slog.New(slog.NewTextHandler(io.Discard, nil)) }

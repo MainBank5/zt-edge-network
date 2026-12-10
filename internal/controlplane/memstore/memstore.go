@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/controlplane/store"
-	"github.com/YOUR_USER/zt-edge/internal/shared/config"
+	"github.com/MainBank5/zt-edge-network/internal/controlplane/store"
+	"github.com/MainBank5/zt-edge-network/internal/shared/config"
 )
 
 type AuditEntry struct{ Actor, Action, TargetType, TargetID string }

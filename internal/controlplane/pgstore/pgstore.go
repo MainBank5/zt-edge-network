@@ -14,8 +14,8 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/YOUR_USER/zt-edge/internal/controlplane/store"
-	"github.com/YOUR_USER/zt-edge/internal/shared/config"
+	"github.com/MainBank5/zt-edge-network/internal/controlplane/store"
+	"github.com/MainBank5/zt-edge-network/internal/shared/config"
 )
 
 type Store struct{ pool *pgxpool.Pool }

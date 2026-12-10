@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/YOUR_USER/zt-edge/internal/controlplane/store"
-	"github.com/YOUR_USER/zt-edge/internal/shared/pki"
+	"github.com/MainBank5/zt-edge-network/internal/controlplane/store"
+	"github.com/MainBank5/zt-edge-network/internal/shared/pki"
 )
 
 type createAppReq struct {

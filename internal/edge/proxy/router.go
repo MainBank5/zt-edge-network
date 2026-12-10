@@ -13,7 +13,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/config"
+	"github.com/MainBank5/zt-edge-network/internal/shared/config"
 )
 
 // HeaderRequestID is owned by the edge. Inbound copies of anything under "X-Zt-" are

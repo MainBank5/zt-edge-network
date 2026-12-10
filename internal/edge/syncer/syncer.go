@@ -18,8 +18,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/config"
-	"github.com/YOUR_USER/zt-edge/internal/shared/signing"
+	"github.com/MainBank5/zt-edge-network/internal/shared/config"
+	"github.com/MainBank5/zt-edge-network/internal/shared/signing"
 )
 
 var ErrStale = errors.New("syncer: snapshot version is not newer than the applied one")

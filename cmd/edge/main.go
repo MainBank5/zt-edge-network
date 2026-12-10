@@ -20,11 +20,11 @@ import (
 
 	"github.com/caddyserver/certmagic"
 
-	"github.com/YOUR_USER/zt-edge/internal/edge/proxy"
-	"github.com/YOUR_USER/zt-edge/internal/edge/syncer"
-	"github.com/YOUR_USER/zt-edge/internal/edge/tunnels"
-	"github.com/YOUR_USER/zt-edge/internal/shared/mux"
-	"github.com/YOUR_USER/zt-edge/internal/shared/signing"
+	"github.com/MainBank5/zt-edge-network/internal/edge/proxy"
+	"github.com/MainBank5/zt-edge-network/internal/edge/syncer"
+	"github.com/MainBank5/zt-edge-network/internal/edge/tunnels"
+	"github.com/MainBank5/zt-edge-network/internal/shared/mux"
+	"github.com/MainBank5/zt-edge-network/internal/shared/signing"
 )
 
 type settings struct {

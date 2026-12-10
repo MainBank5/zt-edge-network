@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/signing"
+	"github.com/MainBank5/zt-edge-network/internal/shared/signing"
 )
 
 // HTTPSource talks to the control plane's edge sync API. BaseURL should be https://

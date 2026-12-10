@@ -9,8 +9,8 @@ import (
 	"net"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/mux"
-	"github.com/YOUR_USER/zt-edge/internal/shared/wire"
+	"github.com/MainBank5/zt-edge-network/internal/shared/mux"
+	"github.com/MainBank5/zt-edge-network/internal/shared/wire"
 )
 
 type Forwarder struct {

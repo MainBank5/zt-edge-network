@@ -8,7 +8,7 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/config"
+	"github.com/MainBank5/zt-edge-network/internal/shared/config"
 )
 
 func quietLog() *slog.Logger { return slog.New(slog.NewTextHandler(io.Discard, nil)) }

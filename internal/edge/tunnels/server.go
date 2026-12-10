@@ -5,8 +5,8 @@ import (
 	"io"
 	"log/slog"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/mux"
-	"github.com/YOUR_USER/zt-edge/internal/shared/pki"
+	"github.com/MainBank5/zt-edge-network/internal/shared/mux"
+	"github.com/MainBank5/zt-edge-network/internal/shared/pki"
 )
 
 // Server turns authenticated transport sessions into registered tunnels. The tunnel

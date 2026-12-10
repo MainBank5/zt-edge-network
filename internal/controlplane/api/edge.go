@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/signing"
+	"github.com/MainBank5/zt-edge-network/internal/shared/signing"
 )
 
 const longPollTimeout = 30 * time.Second

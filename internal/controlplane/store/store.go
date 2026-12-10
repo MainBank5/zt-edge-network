@@ -7,7 +7,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/config"
+	"github.com/MainBank5/zt-edge-network/internal/shared/config"
 )
 
 var (

@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/config"
-	"github.com/YOUR_USER/zt-edge/internal/shared/signing"
+	"github.com/MainBank5/zt-edge-network/internal/shared/config"
+	"github.com/MainBank5/zt-edge-network/internal/shared/signing"
 )
 
 type recorder struct {

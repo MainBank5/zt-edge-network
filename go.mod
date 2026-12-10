@@ -1,3 +1,3 @@
-module github.com/YOUR_USER/zt-edge
+module github.com/MainBank5/zt-edge-network
 
 go 1.22

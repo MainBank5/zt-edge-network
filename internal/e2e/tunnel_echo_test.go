@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/agent/dialer"
-	"github.com/YOUR_USER/zt-edge/internal/edge/tunnels"
-	"github.com/YOUR_USER/zt-edge/internal/shared/mux"
-	"github.com/YOUR_USER/zt-edge/internal/shared/pki"
+	"github.com/MainBank5/zt-edge-network/internal/agent/dialer"
+	"github.com/MainBank5/zt-edge-network/internal/edge/tunnels"
+	"github.com/MainBank5/zt-edge-network/internal/shared/mux"
+	"github.com/MainBank5/zt-edge-network/internal/shared/pki"
 )
 
 // Phase 2 prototype: yamux over mutually-authenticated TLS 1.3 between a real agent

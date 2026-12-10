@@ -20,12 +20,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/controlplane/api"
-	"github.com/YOUR_USER/zt-edge/internal/controlplane/memstore"
-	"github.com/YOUR_USER/zt-edge/internal/edge/proxy"
-	"github.com/YOUR_USER/zt-edge/internal/edge/syncer"
-	"github.com/YOUR_USER/zt-edge/internal/shared/config"
-	"github.com/YOUR_USER/zt-edge/internal/shared/signing"
+	"github.com/MainBank5/zt-edge-network/internal/controlplane/api"
+	"github.com/MainBank5/zt-edge-network/internal/controlplane/memstore"
+	"github.com/MainBank5/zt-edge-network/internal/edge/proxy"
+	"github.com/MainBank5/zt-edge-network/internal/edge/syncer"
+	"github.com/MainBank5/zt-edge-network/internal/shared/config"
+	"github.com/MainBank5/zt-edge-network/internal/shared/signing"
 )
 
 const waitFor = 5 * time.Second

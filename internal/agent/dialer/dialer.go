@@ -10,7 +10,7 @@ import (
 	"math/rand/v2"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/mux"
+	"github.com/MainBank5/zt-edge-network/internal/shared/mux"
 )
 
 const (

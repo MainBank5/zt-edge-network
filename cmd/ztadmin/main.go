@@ -18,8 +18,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/YOUR_USER/zt-edge/internal/controlplane/pgstore"
-	"github.com/YOUR_USER/zt-edge/internal/controlplane/store"
+	"github.com/MainBank5/zt-edge-network/internal/controlplane/pgstore"
+	"github.com/MainBank5/zt-edge-network/internal/controlplane/store"
 )
 
 const actor = "ztadmin"

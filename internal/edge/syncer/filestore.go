@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/signing"
+	"github.com/MainBank5/zt-edge-network/internal/shared/signing"
 )
 
 // FileStore persists the SIGNED envelope (not the parsed config), so it is

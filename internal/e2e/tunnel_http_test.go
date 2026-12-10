@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/YOUR_USER/zt-edge/internal/agent/forward"
+	"github.com/MainBank5/zt-edge-network/internal/agent/forward"
 )
 
 // Phase 2, step 3: real HTTP requests travel  client -> edge router -> tunnel stream ->

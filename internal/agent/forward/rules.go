@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/YOUR_USER/zt-edge/internal/shared/wire"
+	"github.com/MainBank5/zt-edge-network/internal/shared/wire"
 )
 
 // Rules maps a public hostname to the local target the agent may dial for it. They are the
