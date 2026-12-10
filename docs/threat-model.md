@@ -20,7 +20,7 @@ with what actually backs it, so the document cannot claim more than the code pro
 > run recently. Fill in the line below after each full run, and treat any date older than the last
 > code change as unverified.
 >
-> **Last full `go test -race ./...` (with Postgres):** `2026-12-10` &nbsp; **Commit:** `22acbad`
+> **Last full `go test -race ./...` (with Postgres):** `2026-12-10` &nbsp; **Commit:** `9537cba` (green on GitHub Actions: tests with Postgres, govulncheck, gitleaks, Trivy, terraform validate)
 
 ---
 
@@ -159,7 +159,7 @@ applications themselves.
 
 | ID | Threat (STRIDE) | Mitigation | Status | Evidence |
 |---|---|---|---|---|
-| T-31 | **Tampering.** Vulnerable or malicious dependency. | `govulncheck`, Trivy (vuln, secret, misconfig) on the tree and on built images, `go.sum` verification. | Implemented | `.github/workflows/ci.yml` (not yet run). **Gaps:** actions pinned by tag not SHA; `govulncheck@latest` unpinned; no SBOM or provenance (G-9). |
+| T-31 | **Tampering.** Vulnerable or malicious dependency. | `govulncheck`, Trivy (vuln, secret, misconfig) on the tree and on built images, `go.sum` verification. | Implemented | `.github/workflows/ci.yml` (not yet run). Actions are pinned to commit SHAs (Dependabot keeps them current); the March 2026 `trivy-action` tag hijack is the attack this prevents. **Gaps:** `govulncheck@latest` unpinned; no SBOM or provenance (G-9). |
 | T-32 | **Info disclosure.** Secret committed to the repo. | gitleaks over full history; tokens carry `ztk_` / `zte_` prefixes. | Implemented | CI job. The custom prefix rule is not added yet. |
 | T-33 | **Tampering.** A tampered binary reaches the server. | `deploy.sh` builds locally and prints checksums; nothing is signed or verified remotely. | **Gap** | G-9: build in CI, sign, verify on the host. |
 

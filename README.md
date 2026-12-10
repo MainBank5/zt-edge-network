@@ -1,5 +1,7 @@
 # zt-edge
 
+[![ci](https://github.com/MainBank5/zt-edge-network/actions/workflows/ci.yml/badge.svg)](https://github.com/MainBank5/zt-edge-network/actions/workflows/ci.yml)
+
 A self-hosted Zero Trust edge: publish private services with **no inbound port on the origin**,
 behind a signed-config control plane and a hardened edge proxy. Written in Go.
 
