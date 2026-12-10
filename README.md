@@ -9,16 +9,13 @@ Treat every "Tested" claim in `docs/threat-model.md` as "a test exists", until y
 ## First run
 
 ```sh
-# 1. Set your module path (replace with your GitHub user/org and repo name)
-grep -rl YOUR_USER . | xargs sed -i 's#YOUR_USER#MainBank5#g'
-go mod edit -module github.com/MainBank5/zt-edge     # if go.mod still says YOUR_USER
 
-# 2. Fetch dependencies, then build and test
+# 1. Fetch dependencies, then build and test
 go mod tidy
 gofmt -l . ; go vet ./...
 go test -race ./...                                    # unit, proxy, syncer, tunnel and e2e tests (no database needed)
 
-# 3. Database-backed tests (this DROPS the public schema; the database name must contain "test")
+# 2. Database-backed tests (this DROPS the public schema; the database name must contain "test")
 TEST_DATABASE_URL='postgres://zt:zt@127.0.0.1:5432/zt_test?sslmode=disable' go test ./internal/controlplane/pgstore/...
 ```
 
