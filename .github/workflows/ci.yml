@@ -72,7 +72,7 @@ jobs:
 
   image:
     # Enable once deploy/Dockerfile.<bin> files exist. Builds and scans each binary.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: false # enable once deploy/Dockerfile.* exist
     needs: [test, vuln, secrets, trivy-fs]
     runs-on: ubuntu-latest
     permissions:

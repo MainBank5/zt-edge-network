@@ -20,7 +20,7 @@ with what actually backs it, so the document cannot claim more than the code pro
 > run recently. Fill in the line below after each full run, and treat any date older than the last
 > code change as unverified.
 >
-> **Last full `go test -race ./...` (with Postgres):** `____-__-__` &nbsp; **Commit:** `_______`
+> **Last full `go test -race ./...` (with Postgres):** `2026-12-10` &nbsp; **Commit:** `22acbad`
 
 ---
 
@@ -264,5 +264,5 @@ Manual checks on a deployed host (record the date and result in the table at the
 
 | Date | Change |
 |---|---|
-| ____-__-__ | Initial Phase 1 model. |
-| ____-__-__ | Closed G-1, G-5, G-12 and the logging half of G-2; added T-19b. |
+| 2026-12-10 | Initial Phase 1 model. |
+| 2026-12-10 | Closed G-1, G-5, G-12 and the logging half of G-2; added T-19b. |
